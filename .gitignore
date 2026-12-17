@@ -1,0 +1,8 @@
+# Godot cache (tự sinh lại khi mở dự án)
+.godot/
+
+# File xuất và log
+*.exe
+*.pck
+*.log
+*.tmp
