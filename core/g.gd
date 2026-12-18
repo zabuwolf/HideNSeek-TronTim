@@ -7,6 +7,7 @@ var vol := 0.8
 var voc := 1.0          # âm lượng lồng tiếng
 var gi := true          # đồ hoạ cao: ánh sáng gián tiếp, phản chiếu
 var soft := false      # giảm hù doạ + chớp sáng
+var web := OS.has_feature("web")      # bản chạy trên trình duyệt
 var bot := ""          # --bot=<phòng>: tự chơi để kiểm thử
 var shots := ""        # --shots=<thư mục>
 var f_body: Font = preload("res://fonts/BeVietnamPro-Regular.ttf")

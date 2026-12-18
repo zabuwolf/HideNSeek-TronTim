@@ -47,7 +47,16 @@ func _place(c: Control, ax: float, ay: float, x: float, y: float, w: float, h: f
 	c.anchor_left = ax; c.anchor_right = ax; c.anchor_top = ay; c.anchor_bottom = ay; c.offset_left = x; c.offset_top = y; c.offset_right = x + w; c.offset_bottom = y + h; root.add_child(c)
 func modal() -> bool: return puz != null or _notes != null or paused
 func mouse(v: bool) -> void: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if v else Input.MOUSE_MODE_CAPTURED
-func prompt(s: String) -> void: _prompt.text = ("[E]  " + s) if s != "" else ""; _dot.modulate = GOLD if s != "" else Color.WHITE
+## Trình duyệt tự nhả chuột khi bấm Esc mà không báo phím cho game: thấy chuột vừa bị nhả thì tạm dừng.
+var _khoa := false
+func _process(_d: float) -> void:
+	if not G.web: return
+	var k := Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	if _khoa and not k and lv.running and lv.busy == 0 and not modal(): pause(true)
+	_khoa = k
+func prompt(s: String) -> void:
+	if G.web and lv.running and lv.pl.free_move() and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED: _prompt.text = "Bấm chuột vào màn hình để điều khiển"; return
+	_prompt.text = ("[E]  " + s) if s != "" else ""; _dot.modulate = GOLD if s != "" else Color.WHITE
 func goal(s: String) -> void: _goal.text = "▸ " + s + "\n[H] gợi ý (-1 phút)   [Tab] túi đồ" if s != "" else ""; _goal.modulate.a = 0; create_tween().tween_property(_goal, "modulate:a", 1.0, .8)
 func clock(t: float) -> void: _clock.text = G.fmt(maxf(t, 0))
 func toast(s: String, time := 3.0) -> void:
@@ -142,6 +151,7 @@ static func settings(b: VBoxContainer) -> void:
 		sl.value_changed.connect(func(x): G.set(s[1], x); G.apply_vol(); G.save()); h.add_child(sl); b.add_child(h)
 	var c := btn("", func(): pass, 17, 250); var cap := func(): c.text = "Giảm hù doạ, chớp sáng: " + ("BẬT" if G.soft else "TẮT")
 	cap.call(); c.pressed.connect(func(): G.soft = not G.soft; G.save(); cap.call()); b.add_child(c)
+	if G.web: return
 	var c2 := btn("", func(): pass, 17, 250); var cap2 := func(): c2.text = "Đồ hoạ: " + ("CAO" if G.gi else "NHẸ MÁY") + "  (từ lần vào phòng sau)"
 	cap2.call(); c2.pressed.connect(func(): G.gi = not G.gi; G.save(); cap2.call()); b.add_child(c2)
 

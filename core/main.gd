@@ -102,7 +102,8 @@ class Bia extends Control:
 		var main := get_parent().get_parent()
 		var b := UI.btn("Vào phòng", func(): G.sfx("door_open"); main.play(I.MA), 25, 320)
 		v.add_child(b)
-		for q in [["Cách chơi", help], ["Cài đặt", opts], ["Ghi công", nguon], ["Thoát", func(): get_tree().quit()]]: v.add_child(UI.btn(q[0], q[1], 19, 320))
+		for q in [["Cách chơi", help], ["Cài đặt", opts], ["Ghi công", nguon], ["Thoát", func(): get_tree().quit()]]:
+			if not (G.web and q[0] == "Thoát"): v.add_child(UI.btn(q[0], q[1], 19, 320))
 		for c in v.get_children():
 			if c is Button: c.size_flags_horizontal = SIZE_SHRINK_BEGIN
 		b.grab_focus()
@@ -152,7 +153,7 @@ class Bia extends Control:
 		gr.add_theme_constant_override("h_separation", 34)
 		gr.add_theme_constant_override("v_separation", 9)
 		v.add_child(gr)
-		for s in [["W A S D", "di chuyển"], ["Shift", "đi nhanh"], ["Ctrl", "cúi người"], ["E / chuột trái", "tương tác"], ["F", "đèn pin"], ["Tab", "túi đồ và giấy tờ đã nhặt"], ["H", "gợi ý, mỗi lần trừ 1 phút"], ["Esc", "tạm dừng"]]:
+		for s in [["W A S D", "di chuyển"], ["Shift", "đi nhanh"], ["C" if G.web else "Ctrl", "cúi người"], ["E / chuột trái", "tương tác"], ["F", "đèn pin"], ["Tab", "túi đồ và giấy tờ đã nhặt"], ["H", "gợi ý, mỗi lần trừ 1 phút"], ["Esc", "tạm dừng"]]:
 			for k in 2:
 				var l := UI.lab(Label.new(), 20, UI.GOLD if k == 0 else Color(.9, .88, .84), G.f_bold if k == 0 else null)
 				l.text = s[k]

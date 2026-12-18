@@ -60,6 +60,7 @@ func _nen() -> void:
 ## Ánh sáng gián tiếp: nướng một lần lúc vào phòng.
 var gi_box := AABB()
 func _gi() -> void:
+	if RenderingServer.get_current_rendering_method() != "forward_plus": return      # bản web không có VoxelGI: giữ nguyên ánh sáng nền
 	if not G.gi or DisplayServer.get_name() == "headless" or gi_box.size == Vector3.ZERO: return
 	for b in find_children("*", "Node3D", true, false):
 		if b is Body:

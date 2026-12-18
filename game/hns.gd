@@ -565,7 +565,7 @@ func _patrol() -> void:
 	pop(tho, Vector3(11.8, 0, 2.2), Vector3(9, 0, 2), "blind")
 	tho.walking = true
 	tho.gait = 4.5
-	goal("Bảo vệ đi tuần! Đứng yên, hoặc cúi người [Ctrl] khi ông ấy ở gần.")
+	goal("Bảo vệ đi tuần! Đứng yên, hoặc cúi người [%s] khi ông ấy ở gần." % ("C" if G.web else "Ctrl"))
 	ui.toast("♪ “Đêm nay ai đưa em về...” ♪", 5)
 	for q in [Vector3(9, 0, 1.6), Vector3(5.2, 0, 2.0), Vector3(2.4, 0, 3.0), Vector3(2.6, 0, 5.6), Vector3(5.6, 0, 6.5), Vector3(9.4, 0, 6.0), Vector3(11.8, 0, 3.4)]:
 		tho.face(q)

@@ -37,7 +37,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		match e.physical_keycode:
 			KEY_E: use()
 			KEY_F: toggle_lamp()
-			KEY_CTRL, KEY_C: crouch = not crouch
+			KEY_CTRL: if not G.web: crouch = not crouch      # trên web Ctrl+W sẽ đóng tab
+			KEY_C: crouch = not crouch
 
 func toggle_lamp() -> void:
 	if has_lamp: lamp.visible = not lamp.visible; G.sfx("tick")
